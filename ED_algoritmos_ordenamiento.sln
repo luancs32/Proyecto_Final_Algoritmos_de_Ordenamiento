@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36121.58 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ED_algoritmos_ordenamiento", "ED_algoritmos_ordenamiento\ED_algoritmos_ordenamiento.csproj", "{05143E01-C69F-44A5-8DE7-406A75A5E2FE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{05143E01-C69F-44A5-8DE7-406A75A5E2FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05143E01-C69F-44A5-8DE7-406A75A5E2FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05143E01-C69F-44A5-8DE7-406A75A5E2FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05143E01-C69F-44A5-8DE7-406A75A5E2FE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0AD4E4AF-E48D-4F74-9247-DEE5C58A0874}
+	EndGlobalSection
+EndGlobal
