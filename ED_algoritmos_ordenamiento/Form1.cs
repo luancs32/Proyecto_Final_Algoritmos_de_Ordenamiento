@@ -49,53 +49,61 @@ namespace ED_algoritmos_ordenamiento
             return arr;
         }
 
-        // MÉTODO GENÉRICO PARA EJECUTAR ALGORITMOS (Int Array)
         private void EjecutarOrdenamiento(Action<int[]> metodo, string nombre)
-        {
-            int n = (int)nudSize.Value;
-            int[] data = GenerarArreglo(n);
+{
+    int n = (int)nudSize.Value;
+    int[] data = GenerarArreglo(n);
 
-            // Mostrar Original
-            lbOriginal.Items.Clear();
-            foreach (int x in data) lbOriginal.Items.Add(x);
+    lbOriginal.Items.Clear();
+    foreach (int x in data) lbOriginal.Items.Add(x);
 
-            // Reiniciar contadores estáticos
-            Algoritmos_Ordenamiento.ComparisonCount = 0;
-            Algoritmos_Ordenamiento.SwapCount = 0;
-            Algoritmos_Ordenamiento.ShiftCount = 0;
+    // 1. REINICIAR TODOS LOS CONTADORES (Viejos y Nuevos)
+    Algoritmos_Ordenamiento.ComparisonCount = 0;
+    Algoritmos_Ordenamiento.SwapCount = 0;
+    Algoritmos_Ordenamiento.ShiftCount = 0;
+    Algoritmos_Ordenamiento.AccessCount = 0;      // <--- 
+    Algoritmos_Ordenamiento.AssignmentCount = 0;  // <--- 
 
-            int[] copia = (int[])data.Clone();
+    int[] copia = (int[])data.Clone();
+    Stopwatch sw = Stopwatch.StartNew();
+    
+    // Ejecutar el algoritmo
+    metodo(copia);
+    
+    sw.Stop();
 
-            // Medir Tiempo
-            Stopwatch sw = new Stopwatch();
-            sw.Start();
-            metodo(copia);
-            sw.Stop();
+    lbSorted.Items.Clear();
+    foreach (int x in copia) lbSorted.Items.Add(x);
 
-            // Mostrar Ordenado
-            lbSorted.Items.Clear();
-            foreach (int x in copia) lbSorted.Items.Add(x);
-
-            // Mostrar Estadísticas
-            if (nombre.Contains("Shell"))
-            {
-                lblStats.Text = $"{nombre}\n" +
-                    $"Tiempo: {sw.Elapsed.TotalMilliseconds:F4} ms\n" +
-                    $"Comparaciones: {Algoritmos_Ordenamiento.ComparisonCount}\n" +
-                    $"Desplazamientos: {Algoritmos_Ordenamiento.ShiftCount}";
-            }
-            else
-            {
-                lblStats.Text = $"{nombre}\n" +
-                    $"Tiempo: {sw.Elapsed.TotalMilliseconds:F4} ms\n" +
-                    $"Comparaciones: {Algoritmos_Ordenamiento.ComparisonCount}\n" +
-                    $"Intercambios: {Algoritmos_Ordenamiento.SwapCount}";
-            }
-
-            // Limpiar etiquetas de Merge Sort
-            lblDivisiones.Text = "Divisiones: -";
-            lblMezclas.Text = "Mezclas: -";
-        }
+    // 2. MOSTRAR ESTADÍSTICAS SEGÚN EL TIPO
+    if (nombre.Contains("Shell"))
+    {
+        lblStats.Text = $"{nombre}\n" +
+            $"Tiempo: {sw.Elapsed.TotalMilliseconds:F4} ms\n" +
+            $"Comparaciones: {Algoritmos_Ordenamiento.ComparisonCount}\n" +
+            $"Desplazamientos: {Algoritmos_Ordenamiento.ShiftCount}";
+    }
+    // AQUÍ ESTÁ EL CAMBIO PARA LOS NO COMPARATIVOS
+    else if (nombre.Contains("Counting") || nombre.Contains("Bucket") || nombre.Contains("Radix"))
+    {
+        lblStats.Text = $"{nombre}\n" +
+            $"Tiempo: {sw.Elapsed.TotalMilliseconds:F4} ms\n" +
+            $"Accesos a Memoria: {Algoritmos_Ordenamiento.AccessCount}\n" +
+            $"Asignaciones: {Algoritmos_Ordenamiento.AssignmentCount}";
+    }
+    else
+    {
+        // Para los normales (Bubble, Quick, etc.)
+        lblStats.Text = $"{nombre}\n" +
+            $"Tiempo: {sw.Elapsed.TotalMilliseconds:F4} ms\n" +
+            $"Comparaciones: {Algoritmos_Ordenamiento.ComparisonCount}\n" +
+            $"Intercambios: {Algoritmos_Ordenamiento.SwapCount}";
+    }
+    
+    // Limpiar etiquetas de Merge Sort
+    lblDivisiones.Text = "Divisiones: -";
+    lblMezclas.Text = "Mezclas: -";
+}
 
         // MÉTODO ESPECIAL PARA MERGE SORT (Usa Listas e Instancias)
         private void RunMergeSort(bool directo)
@@ -182,5 +190,6 @@ namespace ED_algoritmos_ordenamiento
                     break;
             }
         }
+
     }
 }

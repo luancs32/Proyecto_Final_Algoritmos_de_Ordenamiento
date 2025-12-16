@@ -84,7 +84,7 @@
             this.topPanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.topPanel.Name = "topPanel";
             this.topPanel.Padding = new System.Windows.Forms.Padding(20, 16, 20, 16);
-            this.topPanel.Size = new System.Drawing.Size(1000, 88);
+            this.topPanel.Size = new System.Drawing.Size(900, 88);
             this.topPanel.TabIndex = 2;
             // 
             // lblSizeTitle
@@ -200,11 +200,11 @@
             this.bottomPanel.Controls.Add(this.lblMezclas);
             this.bottomPanel.Controls.Add(this.lblDivisiones);
             this.bottomPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.bottomPanel.Location = new System.Drawing.Point(0, 640);
+            this.bottomPanel.Location = new System.Drawing.Point(0, 895);
             this.bottomPanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.bottomPanel.Name = "bottomPanel";
             this.bottomPanel.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
-            this.bottomPanel.Size = new System.Drawing.Size(1000, 160);
+            this.bottomPanel.Size = new System.Drawing.Size(900, 200);
             this.bottomPanel.TabIndex = 1;
             // 
             // lblStats
@@ -213,7 +213,7 @@
             this.lblStats.Font = new System.Drawing.Font("Consolas", 11F, System.Drawing.FontStyle.Bold);
             this.lblStats.Location = new System.Drawing.Point(10, 72);
             this.lblStats.Name = "lblStats";
-            this.lblStats.Size = new System.Drawing.Size(980, 80);
+            this.lblStats.Size = new System.Drawing.Size(880, 80);
             this.lblStats.TabIndex = 0;
             this.lblStats.Text = "Seleccione un algoritmo y presione Ordenar...";
             this.lblStats.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -224,7 +224,7 @@
             this.lblMezclas.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
             this.lblMezclas.Location = new System.Drawing.Point(10, 40);
             this.lblMezclas.Name = "lblMezclas";
-            this.lblMezclas.Size = new System.Drawing.Size(980, 32);
+            this.lblMezclas.Size = new System.Drawing.Size(880, 32);
             this.lblMezclas.TabIndex = 1;
             this.lblMezclas.Text = "Mezclas: -";
             this.lblMezclas.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -235,7 +235,7 @@
             this.lblDivisiones.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Bold);
             this.lblDivisiones.Location = new System.Drawing.Point(10, 8);
             this.lblDivisiones.Name = "lblDivisiones";
-            this.lblDivisiones.Size = new System.Drawing.Size(980, 32);
+            this.lblDivisiones.Size = new System.Drawing.Size(880, 32);
             this.lblDivisiones.TabIndex = 2;
             this.lblDivisiones.Text = "Divisiones: -";
             this.lblDivisiones.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -258,8 +258,8 @@
             this.splitContainer.Panel2.Controls.Add(this.lbSorted);
             this.splitContainer.Panel2.Controls.Add(this.lblSortedTitle);
             this.splitContainer.Panel2.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
-            this.splitContainer.Size = new System.Drawing.Size(1000, 552);
-            this.splitContainer.SplitterDistance = 490;
+            this.splitContainer.Size = new System.Drawing.Size(900, 807);
+            this.splitContainer.SplitterDistance = 441;
             this.splitContainer.TabIndex = 0;
             // 
             // lbOriginal
@@ -271,7 +271,7 @@
             this.lbOriginal.Location = new System.Drawing.Point(10, 34);
             this.lbOriginal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.lbOriginal.Name = "lbOriginal";
-            this.lbOriginal.Size = new System.Drawing.Size(470, 510);
+            this.lbOriginal.Size = new System.Drawing.Size(421, 765);
             this.lbOriginal.TabIndex = 0;
             // 
             // lblOriginalTitle
@@ -280,7 +280,7 @@
             this.lblOriginalTitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblOriginalTitle.Location = new System.Drawing.Point(10, 8);
             this.lblOriginalTitle.Name = "lblOriginalTitle";
-            this.lblOriginalTitle.Size = new System.Drawing.Size(470, 26);
+            this.lblOriginalTitle.Size = new System.Drawing.Size(421, 26);
             this.lblOriginalTitle.TabIndex = 1;
             this.lblOriginalTitle.Text = "Arreglo Original";
             this.lblOriginalTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -294,7 +294,7 @@
             this.lbSorted.Location = new System.Drawing.Point(10, 34);
             this.lbSorted.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.lbSorted.Name = "lbSorted";
-            this.lbSorted.Size = new System.Drawing.Size(486, 510);
+            this.lbSorted.Size = new System.Drawing.Size(435, 765);
             this.lbSorted.TabIndex = 0;
             // 
             // lblSortedTitle
@@ -303,7 +303,7 @@
             this.lblSortedTitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblSortedTitle.Location = new System.Drawing.Point(10, 8);
             this.lblSortedTitle.Name = "lblSortedTitle";
-            this.lblSortedTitle.Size = new System.Drawing.Size(486, 26);
+            this.lblSortedTitle.Size = new System.Drawing.Size(435, 26);
             this.lblSortedTitle.TabIndex = 1;
             this.lblSortedTitle.Text = "Arreglo Ordenado";
             this.lblSortedTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -312,7 +312,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1000, 800);
+            this.ClientSize = new System.Drawing.Size(900, 700);
             this.Controls.Add(this.splitContainer);
             this.Controls.Add(this.bottomPanel);
             this.Controls.Add(this.topPanel);

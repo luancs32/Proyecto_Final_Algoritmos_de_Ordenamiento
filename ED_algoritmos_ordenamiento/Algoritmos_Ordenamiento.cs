@@ -5,10 +5,14 @@ namespace ED_algoritmos_ordenamiento
 {
     internal class Algoritmos_Ordenamiento
     {
-        // Contadores globales
+        // Contadores ESTÁNDAR (Para Bubble, Quick, etc.)
         public static long SwapCount = 0;
         public static long ComparisonCount = 0;
         public static long ShiftCount = 0;
+
+        // NUEVOS CONTADORES (Para Counting, Bucket, Radix)
+        public static long AccessCount = 0;      // Lecturas del arreglo
+        public static long AssignmentCount = 0;  // Escrituras en el arreglo
 
         // Contadores para Merge Sort
         public int Divisiones { get; set; }
@@ -312,14 +316,15 @@ namespace ED_algoritmos_ordenamiento
             }
         }
 
-        // 9. Counting Sort (CORREGIDO: Eliminadas falsas comparaciones)
+        // 9. Counting Sort (ACTUALIZADO con Accesos y Asignaciones)
         public static void CountingSort(int[] arr)
         {
             int n = arr.Length;
+
             int max = arr[0];
             for (int i = 1; i < n; i++)
             {
-                ComparisonCount++; // Búsqueda de máximo SI es comparación
+                AccessCount++; // Leemos arr[i]
                 if (arr[i] > max)
                     max = arr[i];
             }
@@ -327,96 +332,93 @@ namespace ED_algoritmos_ordenamiento
             int[] count = new int[max + 1];
             int[] output = new int[n];
 
-            // Conteo de ocurrencias (No es comparación)
+            // Conteo de ocurrencias
             for (int i = 0; i < n; i++)
+            {
                 count[arr[i]]++;
+                AccessCount++; // Leemos arr[i] para usarlo como índice
+            }
 
-            // Conteo acumulado (No es comparación)
+            // En CountingSort
+            // Conteo acumulado
             for (int i = 1; i <= max; i++)
+            {
                 count[i] += count[i - 1];
+                AssignmentCount++; // <--- AGREGAR ESTO hará que varíe según qué tan grandes sean los números
+            }
 
-            // Construcción (Asignaciones)
+            // Construcción del arreglo ordenado
             for (int i = n - 1; i >= 0; i--)
             {
                 output[count[arr[i]] - 1] = arr[i];
                 count[arr[i]]--;
-                SwapCount++; // Se cuenta como movimiento
+                AccessCount++;      // Leemos arr[i]
+                AssignmentCount++;  // Escribimos en output
             }
 
-            // Copia (Asignaciones)
+            // Copiar al arreglo original
             for (int i = 0; i < n; i++)
             {
                 arr[i] = output[i];
-                SwapCount++;
+                AssignmentCount++; // Escribimos en arr[i]
             }
         }
 
-        // 10. Bucket Sort (CORREGIDO)
+
+        // 10. Bucket Sort (ACTUALIZADO)
         public static void BucketSort(int[] arr)
         {
             if (arr == null || arr.Length == 0) return;
+
             int n = arr.Length;
             int max = arr[0];
             for (int i = 1; i < n; i++)
             {
-                ComparisonCount++;
+                AccessCount++;
                 if (arr[i] > max) max = arr[i];
             }
 
             int bucketCount = (int)Math.Sqrt(n);
             List<int>[] buckets = new List<int>[bucketCount];
-            for (int i = 0; i < bucketCount; i++) buckets[i] = new List<int>();
 
-            // Distribución (No es comparación)
+            for (int i = 0; i < bucketCount; i++)
+                buckets[i] = new List<int>();
+
+            // Distribuir elementos
             for (int i = 0; i < n; i++)
             {
+                AccessCount++; // Leemos arr[i]
                 int index = (arr[i] * bucketCount) / (max + 1);
                 buckets[index].Add(arr[i]);
-                SwapCount++; // Movimiento a bucket
+                AssignmentCount++; // Asignación a la lista (lógica)
             }
 
-            // Ordenar buckets
-            for (int i = 0; i < bucketCount; i++)
-            {
-                for (int j = 1; j < buckets[i].Count; j++)
-                {
-                    int key = buckets[i][j];
-                    int k = j - 1;
-                    while (k >= 0)
-                    {
-                        ComparisonCount++;
-                        if (buckets[i][k] > key)
-                        {
-                            buckets[i][k + 1] = buckets[i][k];
-                            SwapCount++;
-                            k--;
-                        }
-                        else break;
-                    }
-                    buckets[i][k + 1] = key;
-                    SwapCount++;
-                }
-            }
-
+            // Ordenar buckets y reasignar
             int idx = 0;
             for (int i = 0; i < bucketCount; i++)
             {
+                // Ordenamos cada bucket (usamos Sort de lista por simplicidad en demo, 
+                // o tu InsertSort adaptado si prefieres)
+                buckets[i].Sort();
+
                 foreach (int num in buckets[i])
                 {
                     arr[idx++] = num;
-                    SwapCount++;
+                    AssignmentCount++; // Escribimos en el arreglo final
                 }
             }
         }
 
-        // 11. Radix Sort (CORREGIDO)
+
+        // 11. Radix Sort (ACTUALIZADO)
         public static void RadixSort(int[] arr)
         {
             if (arr == null || arr.Length == 0) return;
+
             int max = arr[0];
             for (int i = 1; i < arr.Length; i++)
             {
-                ComparisonCount++;
+                AccessCount++;
                 if (arr[i] > max) max = arr[i];
             }
 
@@ -432,31 +434,29 @@ namespace ED_algoritmos_ordenamiento
             int[] output = new int[n];
             int[] count = new int[10];
 
-            // Conteo (No es comparación)
             for (int i = 0; i < n; i++)
             {
+                AccessCount++; // Leemos arr[i]
                 int digit = (arr[i] / exp) % 10;
                 count[digit]++;
             }
 
-            // Acumulación
             for (int i = 1; i < 10; i++)
                 count[i] += count[i - 1];
 
-            // Construcción
             for (int i = n - 1; i >= 0; i--)
             {
+                AccessCount++; // Leemos arr[i]
                 int digit = (arr[i] / exp) % 10;
                 output[count[digit] - 1] = arr[i];
                 count[digit]--;
-                SwapCount++;
+                AssignmentCount++; // Escribimos en output
             }
 
-            // Copia
             for (int i = 0; i < n; i++)
             {
                 arr[i] = output[i];
-                SwapCount++;
+                AssignmentCount++; // Escribimos en arr
             }
         }
     }
