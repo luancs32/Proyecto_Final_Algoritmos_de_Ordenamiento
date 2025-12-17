@@ -70,7 +70,7 @@
             // 
             // topPanel
             // 
-            this.topPanel.BackColor = System.Drawing.Color.LavenderBlush;
+            this.topPanel.BackColor = System.Drawing.Color.MistyRose;
             this.topPanel.Controls.Add(this.lblSizeTitle);
             this.topPanel.Controls.Add(this.nudSize);
             this.topPanel.Controls.Add(this.lblComparisonTitle);
@@ -144,7 +144,7 @@
             // 
             // btnRunComparison
             // 
-            this.btnRunComparison.BackColor = System.Drawing.Color.LightBlue;
+            this.btnRunComparison.BackColor = System.Drawing.Color.Thistle;
             this.btnRunComparison.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRunComparison.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnRunComparison.ForeColor = System.Drawing.Color.Black;
@@ -180,7 +180,7 @@
             // 
             // btnRunNonComparison
             // 
-            this.btnRunNonComparison.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.btnRunNonComparison.BackColor = System.Drawing.Color.Thistle;
             this.btnRunNonComparison.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRunNonComparison.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnRunNonComparison.ForeColor = System.Drawing.Color.Black;
@@ -195,12 +195,12 @@
             // 
             // bottomPanel
             // 
-            this.bottomPanel.BackColor = System.Drawing.Color.LightYellow;
+            this.bottomPanel.BackColor = System.Drawing.Color.MistyRose;
             this.bottomPanel.Controls.Add(this.lblStats);
             this.bottomPanel.Controls.Add(this.lblMezclas);
             this.bottomPanel.Controls.Add(this.lblDivisiones);
             this.bottomPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.bottomPanel.Location = new System.Drawing.Point(0, 895);
+            this.bottomPanel.Location = new System.Drawing.Point(0, 500);
             this.bottomPanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.bottomPanel.Name = "bottomPanel";
             this.bottomPanel.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
@@ -213,7 +213,7 @@
             this.lblStats.Font = new System.Drawing.Font("Consolas", 11F, System.Drawing.FontStyle.Bold);
             this.lblStats.Location = new System.Drawing.Point(10, 72);
             this.lblStats.Name = "lblStats";
-            this.lblStats.Size = new System.Drawing.Size(880, 80);
+            this.lblStats.Size = new System.Drawing.Size(880, 120);
             this.lblStats.TabIndex = 0;
             this.lblStats.Text = "Seleccione un algoritmo y presione Ordenar...";
             this.lblStats.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -258,7 +258,7 @@
             this.splitContainer.Panel2.Controls.Add(this.lbSorted);
             this.splitContainer.Panel2.Controls.Add(this.lblSortedTitle);
             this.splitContainer.Panel2.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
-            this.splitContainer.Size = new System.Drawing.Size(900, 807);
+            this.splitContainer.Size = new System.Drawing.Size(900, 412);
             this.splitContainer.SplitterDistance = 441;
             this.splitContainer.TabIndex = 0;
             // 
@@ -271,7 +271,7 @@
             this.lbOriginal.Location = new System.Drawing.Point(10, 34);
             this.lbOriginal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.lbOriginal.Name = "lbOriginal";
-            this.lbOriginal.Size = new System.Drawing.Size(421, 765);
+            this.lbOriginal.Size = new System.Drawing.Size(421, 370);
             this.lbOriginal.TabIndex = 0;
             // 
             // lblOriginalTitle
@@ -294,8 +294,9 @@
             this.lbSorted.Location = new System.Drawing.Point(10, 34);
             this.lbSorted.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.lbSorted.Name = "lbSorted";
-            this.lbSorted.Size = new System.Drawing.Size(435, 765);
+            this.lbSorted.Size = new System.Drawing.Size(435, 370);
             this.lbSorted.TabIndex = 0;
+            
             // 
             // lblSortedTitle
             // 
